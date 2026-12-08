@@ -1,8 +1,8 @@
-# Senvor CLI changelog
+# senvor CLI changelog
 
 ## 1.1.0
 
-## Install the Senvor CLI on any machine
+## Install the senvor CLI on any machine
 
 The CLI now ships for **macOS, Linux, Windows and FreeBSD**, as plain archives and as native Linux packages, so you can install it the way you install everything else:
 
@@ -66,12 +66,12 @@ gh attestation verify senvor_1.1.0_linux_amd64.tar.gz --repo senvor-org/senvor
 ## 1.0.1
 
 ### Changed
-- The browser page you see after `senvor login` now looks like the rest of Senvor and says clearly whether sign-in worked.
+- The browser page you see after `senvor login` now looks like the rest of senvor and says clearly whether sign-in worked.
 
 ## 1.0.0
 
 ### New
 - `senvor login` signs in through your browser; `logout` revokes the device.
 - `senvor init` sets up a project: a test key in `.env`, `.env` in `.gitignore` and notes in `AGENTS.md`.
-- `senvor send`, `domains`, `whoami`, `tools` and `call <tool>` for every Senvor tool.
+- `senvor send`, `domains`, `whoami`, `tools` and `call <tool>` for every senvor tool.
 - `senvor mcp` runs a local MCP server for AI apps.

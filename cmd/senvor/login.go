@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Senvor
+// Copyright (c) 2026 senvor
 // SPDX-License-Identifier: MIT
 
 package main
@@ -104,7 +104,7 @@ func login(base string) error {
 	}
 	defer ln.Close()
 	redirect := fmt.Sprintf("http://127.0.0.1:%d/callback", ln.Addr().(*net.TCPAddr).Port)
-	reg, _ := json.Marshal(map[string]any{"client_name": "Senvor CLI", "redirect_uris": []string{"http://127.0.0.1/callback"}})
+	reg, _ := json.Marshal(map[string]any{"client_name": "senvor CLI", "redirect_uris": []string{"http://127.0.0.1/callback"}})
 	res, err := http.Post(base+"/oauth/register", "application/json", strings.NewReader(string(reg)))
 	if err != nil {
 		return err
@@ -115,7 +115,7 @@ func login(base string) error {
 	_ = json.NewDecoder(res.Body).Decode(&client)
 	res.Body.Close()
 	if client.ClientID == "" {
-		return errors.New("could not register the CLI with Senvor")
+		return errors.New("could not register the CLI with senvor")
 	}
 	verifier := randomString(32)
 	sum := sha256.Sum256([]byte(verifier))
@@ -188,11 +188,11 @@ func logout() error {
 }
 
 func resultPage(ok bool) string {
-	title, body, icon, tone := "You're signed in", "The Senvor CLI is connected. You can close this tab and go back to your terminal.", "&#10003;", "#4ade80"
+	title, body, icon, tone := "You're signed in", "The senvor CLI is connected. You can close this tab and go back to your terminal.", "&#10003;", "#4ade80"
 	if !ok {
 		title, body, icon, tone = "Sign-in cancelled", "Nothing was connected. Run senvor login again whenever you're ready.", "&#10005;", "#f87171"
 	}
-	return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>` + title + ` · Senvor</title>
+	return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>` + title + ` · senvor</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%}
 body{display:grid;place-items:center;padding:24px;background:radial-gradient(900px 520px at 50% 115%,rgba(255,122,0,.28),transparent 60%),radial-gradient(rgba(240,227,222,.07) 1px,transparent 1px) 0 0/14px 14px,#0b0604;color:#f4f4f5;font:15px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}

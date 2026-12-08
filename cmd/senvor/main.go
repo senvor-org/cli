@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Senvor
+// Copyright (c) 2026 senvor
 // SPDX-License-Identifier: MIT
 
 package main
@@ -16,7 +16,7 @@ import (
 
 var version = "dev"
 
-const usage = `Senvor CLI
+const usage = `senvor CLI
 
 Usage:
   senvor login                 Sign in with your browser
@@ -226,13 +226,13 @@ func (m *multi) Set(v string) error { *m = append(*m, v); return nil }
 var keyPattern = regexp.MustCompile(`sv_(test|live)_[0-9a-f]{64}`)
 
 const agentNotes = `
-## Email (Senvor)
+## Email (senvor)
 
-- Send email with Senvor: POST https://app.usesenvor.com/api/transactional with header Authorization: Bearer $SENVOR_API_KEY. Full reference: https://app.usesenvor.com/llms.txt
-- SENVOR_API_KEY in .env is a test key (sv_test_…): emails are recorded with status "test" and never delivered. Use a live key (sv_live_…) from the Senvor dashboard in production.
+- Send email with senvor: POST https://app.usesenvor.com/api/transactional with header Authorization: Bearer $SENVOR_API_KEY. Full reference: https://app.usesenvor.com/llms.txt
+- SENVOR_API_KEY in .env is a test key (sv_test_…): emails are recorded with status "test" and never delivered. Use a live key (sv_live_…) from the senvor dashboard in production.
 - Read the key from the environment, never hard-code or commit it. Send an Idempotency-Key header for retries.
 - Keep repeated emails as templates (template + data) instead of HTML in code.
-- AI agents can also use the Senvor MCP server: https://app.usesenvor.com/mcp
+- AI agents can also use the senvor MCP server: https://app.usesenvor.com/mcp
 `
 
 func (c *client) initProject(opts options) error {
@@ -276,7 +276,7 @@ func (c *client) initProject(opts options) error {
 		}
 	}
 	notes, _ := os.ReadFile("AGENTS.md")
-	if !strings.Contains(string(notes), "Senvor") {
+	if !strings.Contains(string(notes), "senvor") {
 		f, err := os.OpenFile("AGENTS.md", os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0o644)
 		if err != nil {
 			return err
@@ -286,7 +286,7 @@ func (c *client) initProject(opts options) error {
 		if err != nil {
 			return err
 		}
-		fmt.Fprintln(os.Stderr, "Added Senvor notes to AGENTS.md so your AI coding agent knows how to send email here.")
+		fmt.Fprintln(os.Stderr, "Added senvor notes to AGENTS.md so your AI coding agent knows how to send email here.")
 	}
 	fmt.Fprintf(os.Stderr, "\nNext: verify a domain with `senvor call add_domain name=yourdomain.com`, and connect your AI app to %s/mcp (or run `senvor mcp`).\n", c.base)
 	return nil

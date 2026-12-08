@@ -1,6 +1,6 @@
-# Senvor CLI
+# senvor CLI
 
-The `senvor` command line for [Senvor](https://usesenvor.com): sign in, send email, call any API tool, and run a local MCP server so AI apps on your machine can use Senvor.
+The `senvor` command line for [senvor](https://usesenvor.com): sign in, send email, call any API tool, and run a local MCP server so AI apps on your machine can use senvor.
 
 ## Install
 
@@ -38,4 +38,4 @@ Releases are built by GoReleaser from `v*` tags. Write the release notes in `cmd
 
 ## License
 
-MIT. The Senvor service itself is not open source.
+MIT. The senvor service itself is not open source.

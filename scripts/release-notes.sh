@@ -1,5 +1,5 @@
 #!/bin/sh
-# Copyright (c) 2026 Senvor
+# Copyright (c) 2026 senvor
 # SPDX-License-Identifier: MIT
 set -eu
 
