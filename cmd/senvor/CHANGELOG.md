@@ -1,30 +1,30 @@
-# Forke Mail CLI changelog
+# Senvor CLI changelog
 
 ## 1.1.0
 
-## Install the Forke Mail CLI on any machine
+## Install the Senvor CLI on any machine
 
 The CLI now ships for **macOS, Linux, Windows and FreeBSD**, as plain archives and as native Linux packages, so you can install it the way you install everything else:
 
 ```sh
 # macOS and Linux: picks the right file and checks it before installing
-curl -fsSL https://mail.forke.space/install.sh | sh
+curl -fsSL https://app.senvor.com/install.sh | sh
 
 # Debian and Ubuntu
-sudo dpkg -i forke-mail_1.1.0_linux_amd64.deb
+sudo dpkg -i senvor_1.1.0_linux_amd64.deb
 
 # Fedora, RHEL and openSUSE
-sudo rpm -i forke-mail_1.1.0_linux_amd64.rpm
+sudo rpm -i senvor_1.1.0_linux_amd64.rpm
 
 # Alpine
-sudo apk add --allow-untrusted forke-mail_1.1.0_linux_amd64.apk
+sudo apk add --allow-untrusted senvor_1.1.0_linux_amd64.apk
 ```
 
 | Platform | Download |
 | --- | --- |
 | macOS | `macOS_universal.zip` (any Mac), `macOS_arm64.zip` (Apple Silicon), `macOS_amd64.zip` (Intel) |
 | Linux | `linux_amd64`, `linux_arm64`, `linux_armv7`, `linux_386` as `.tar.gz`, `.deb`, `.rpm` or `.apk` |
-| Windows | `windows_amd64.zip`, `windows_arm64.zip`, `windows_386.zip`; unzip and add `forke-mail.exe` to your PATH |
+| Windows | `windows_amd64.zip`, `windows_arm64.zip`, `windows_386.zip`; unzip and add `senvor.exe` to your PATH |
 | FreeBSD | `freebsd_amd64.tar.gz`, `freebsd_arm64.tar.gz` |
 
 ## Check what you downloaded
@@ -32,20 +32,20 @@ sudo apk add --allow-untrusted forke-mail_1.1.0_linux_amd64.apk
 Every release has a checksums file and a signed build attestation, so you can prove a file came from this repository's release workflow:
 
 ```sh
-sha256sum -c forke-mail_1.1.0_checksums.txt --ignore-missing
-gh attestation verify forke-mail_1.1.0_linux_amd64.tar.gz --repo forke-org/forke-mail
+sha256sum -c senvor_1.1.0_checksums.txt --ignore-missing
+gh attestation verify senvor_1.1.0_linux_amd64.tar.gz --repo senvor-org/senvor
 ```
 
 > [!NOTE]
-> Upgrading from 1.0.x? Run the installer again. You stay signed in, and `forke-mail version` now shows the exact release you're on. New to the CLI? Start with `forke-mail login`, then `forke-mail init` in your project. Docs: https://www.forke.space/docs/forke-mail-cli
+> Upgrading from 1.0.x? Run the installer again. You stay signed in, and `senvor version` now shows the exact release you're on. New to the CLI? Start with `senvor login`, then `senvor init` in your project. Docs: https://senvor.com/docs/cli
 
 ## What's Changed
 
 ### ✨ Features
 - Builds for macOS (Apple Silicon, Intel and universal), Linux (`amd64`, `arm64`, `armv7`, `386`), Windows (`amd64`, `arm64`, `386`) and FreeBSD (`amd64`, `arm64`)
-- `.deb`, `.rpm` and `.apk` packages for every Linux CPU, installing `forke-mail` to `/usr/bin`
+- `.deb`, `.rpm` and `.apk` packages for every Linux CPU, installing `senvor` to `/usr/bin`
 - A `checksums.txt` file and a signed build attestation on every release
-- `forke-mail version` reports the release it was built from instead of a fixed number
+- `senvor version` reports the release it was built from instead of a fixed number
 
 ### 🐛 Fixes
 - The installer checks the SHA-256 checksum and installs nothing if the file doesn't match
@@ -66,12 +66,12 @@ gh attestation verify forke-mail_1.1.0_linux_amd64.tar.gz --repo forke-org/forke
 ## 1.0.1
 
 ### Changed
-- The browser page you see after `forke-mail login` now looks like the rest of Forke Mail and says clearly whether sign-in worked.
+- The browser page you see after `senvor login` now looks like the rest of Senvor and says clearly whether sign-in worked.
 
 ## 1.0.0
 
 ### New
-- `forke-mail login` signs in through your browser; `logout` revokes the device.
-- `forke-mail init` sets up a project: a test key in `.env`, `.env` in `.gitignore` and notes in `AGENTS.md`.
-- `forke-mail send`, `domains`, `whoami`, `tools` and `call <tool>` for every Forke Mail tool.
-- `forke-mail mcp` runs a local MCP server for AI apps.
+- `senvor login` signs in through your browser; `logout` revokes the device.
+- `senvor init` sets up a project: a test key in `.env`, `.env` in `.gitignore` and notes in `AGENTS.md`.
+- `senvor send`, `domains`, `whoami`, `tools` and `call <tool>` for every Senvor tool.
+- `senvor mcp` runs a local MCP server for AI apps.

@@ -3,13 +3,14 @@ name: cli release notes
 on:
   push:
     branches: [main]
-    paths: ['cmd/forke-mail/CHANGELOG.md', 'scripts/release-notes.sh']
+    paths: ['cmd/senvor/CHANGELOG.md', 'scripts/release-notes.sh']
 
 permissions:
   contents: write
 
 jobs:
   notes:
+    if: vars.RELEASES_ENABLED == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

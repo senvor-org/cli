@@ -1,10 +1,10 @@
 version: 2
-project_name: forke-mail
+project_name: senvor
 
 builds:
-  - id: forke-mail
-    main: ./cmd/forke-mail
-    binary: forke-mail
+  - id: senvor
+    main: ./cmd/senvor
+    binary: senvor
     env: [CGO_ENABLED=0]
     flags: [-trimpath]
     ldflags: ["-s -w -X main.version={{ .Version }}"]
@@ -19,39 +19,39 @@ builds:
       - { goos: freebsd, goarch: arm }
 
 universal_binaries:
-  - id: forke-mail-universal
-    ids: [forke-mail]
+  - id: senvor-universal
+    ids: [senvor]
     replace: false
 
 archives:
   - id: archives
-    ids: [forke-mail, forke-mail-universal]
+    ids: [senvor, senvor-universal]
     formats: [tar.gz]
     format_overrides:
       - { goos: windows, formats: [zip] }
       - { goos: darwin, formats: [zip] }
     name_template: >-
-      forke-mail_{{ .Version }}_{{ if eq .Os "darwin" }}macOS{{ else }}{{ .Os }}{{ end }}_{{ if eq .Arch "all" }}universal{{ else }}{{ .Arch }}{{ end }}{{ if .Arm }}v{{ .Arm }}{{ end }}
+      senvor_{{ .Version }}_{{ if eq .Os "darwin" }}macOS{{ else }}{{ .Os }}{{ end }}_{{ if eq .Arch "all" }}universal{{ else }}{{ .Arch }}{{ end }}{{ if .Arm }}v{{ .Arm }}{{ end }}
     files:
       - LICENSE
-      - src: cmd/forke-mail/CHANGELOG.md
+      - src: cmd/senvor/CHANGELOG.md
         dst: CHANGELOG.md
 
 nfpms:
   - id: packages
-    ids: [forke-mail]
-    package_name: forke-mail
-    file_name_template: "forke-mail_{{ .Version }}_{{ .Os }}_{{ .Arch }}{{ if .Arm }}v{{ .Arm }}{{ end }}"
-    vendor: Forke
-    homepage: https://www.forke.space/docs/forke-mail-cli
-    maintainer: Forke <support@forke.space>
-    description: Command-line tool and local MCP server for Forke Mail.
-    license: Source-available
+    ids: [senvor]
+    package_name: senvor
+    file_name_template: "senvor_{{ .Version }}_{{ .Os }}_{{ .Arch }}{{ if .Arm }}v{{ .Arm }}{{ end }}"
+    vendor: Senvor
+    homepage: https://senvor.com/docs/cli
+    maintainer: Senvor <support@senvor.com>
+    description: Command-line tool and local MCP server for Senvor.
+    license: Proprietary
     formats: [deb, rpm, apk]
     bindir: /usr/bin
 
 checksum:
-  name_template: "forke-mail_{{ .Version }}_checksums.txt"
+  name_template: "senvor_{{ .Version }}_checksums.txt"
   algorithm: sha256
 
 changelog:
@@ -59,9 +59,9 @@ changelog:
 
 release:
   github:
-    owner: forke-org
-    name: forke-mail
-  name_template: "Forke Mail CLI {{ .Version }}"
+    owner: senvor-org
+    name: senvor
+  name_template: "Senvor CLI {{ .Version }}"
   make_latest: "true"
   mode: replace
   replace_existing_artifacts: true

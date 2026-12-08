@@ -1,7 +1,5 @@
-// Copyright (c) 2026 Forke Inc. (https://www.forke.space/)
-// Source-Available License (Non-Commercial / Fair Source).
-// Open for inspection, learning, and non-commercial development.
-// Commercial use, hosting, or resale without authorization is strictly prohibited.
+// Copyright (c) 2026 Senvor. All rights reserved.
+// Proprietary and confidential. Unauthorized copying, use or distribution is prohibited.
 
 package main
 
@@ -28,7 +26,7 @@ type client struct {
 
 func newClient(base string) (*client, error) {
 	c := &client{base: base, http: &http.Client{Timeout: 60 * time.Second}}
-	if key := os.Getenv("FORKE_MAIL_API_KEY"); key != "" {
+	if key := os.Getenv("SENVOR_API_KEY"); key != "" {
 		c.apiKey = key
 		return c, nil
 	}
@@ -78,13 +76,13 @@ func (c *client) post(body []byte) ([]byte, error) {
 			continue
 		}
 		if res.StatusCode == http.StatusUnauthorized {
-			return nil, errors.New("Forke Mail rejected the credentials: run `forke-mail login` or check FORKE_MAIL_API_KEY")
+			return nil, errors.New("Senvor rejected the credentials: run `senvor login` or check SENVOR_API_KEY")
 		}
 		if res.StatusCode == http.StatusAccepted {
 			return nil, nil
 		}
 		if res.StatusCode >= 300 {
-			return nil, fmt.Errorf("Forke Mail returned %d: %s", res.StatusCode, strings.TrimSpace(string(out)))
+			return nil, fmt.Errorf("Senvor returned %d: %s", res.StatusCode, strings.TrimSpace(string(out)))
 		}
 		return out, nil
 	}

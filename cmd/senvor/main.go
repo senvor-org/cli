@@ -1,7 +1,5 @@
-// Copyright (c) 2026 Forke Inc. (https://www.forke.space/)
-// Source-Available License (Non-Commercial / Fair Source).
-// Open for inspection, learning, and non-commercial development.
-// Commercial use, hosting, or resale without authorization is strictly prohibited.
+// Copyright (c) 2026 Senvor. All rights reserved.
+// Proprietary and confidential. Unauthorized copying, use or distribution is prohibited.
 
 package main
 
@@ -18,23 +16,23 @@ import (
 
 var version = "dev"
 
-const usage = `Forke Mail CLI
+const usage = `Senvor CLI
 
 Usage:
-  forke-mail login                 Sign in with your browser
-  forke-mail logout                Sign out and revoke this device
-  forke-mail whoami                Show the project, credits and key mode
-  forke-mail init                  Set up email in this project: test key in .env and AGENTS.md notes
-  forke-mail send --to a@b.com --from "Acme <hi@acme.com>" --subject Hi --text "Hello"
-  forke-mail domains               List sending domains
-  forke-mail tools                 List everything the CLI and AI agents can do
-  forke-mail call <tool> ['{"json":"args"}' | key=value ...]
-  forke-mail mcp                   Run as a local MCP server (stdio) for AI apps
-  forke-mail version
+  senvor login                 Sign in with your browser
+  senvor logout                Sign out and revoke this device
+  senvor whoami                Show the project, credits and key mode
+  senvor init                  Set up email in this project: test key in .env and AGENTS.md notes
+  senvor send --to a@b.com --from "Acme <hi@acme.com>" --subject Hi --text "Hello"
+  senvor domains               List sending domains
+  senvor tools                 List everything the CLI and AI agents can do
+  senvor call <tool> ['{"json":"args"}' | key=value ...]
+  senvor mcp                   Run as a local MCP server (stdio) for AI apps
+  senvor version
 
-Options: --url to use another server (or FORKE_MAIL_URL), --yes to skip confirmation prompts, --json for raw output,
+Options: --url to use another server (or SENVOR_URL), --yes to skip confirmation prompts, --json for raw output,
 --no-browser to print links instead of opening them.
-Set FORKE_MAIL_API_KEY to use an API key instead of signing in (CI, servers).
+Set SENVOR_API_KEY to use an API key instead of signing in (CI, servers).
 Risky actions ask you to confirm in the terminal first; ones that can't be undone say so.
 `
 
@@ -52,9 +50,9 @@ func main() {
 }
 
 func run(args []string) error {
-	opts := options{base: os.Getenv("FORKE_MAIL_URL")}
+	opts := options{base: os.Getenv("SENVOR_URL")}
 	if opts.base == "" {
-		opts.base = "https://mail.forke.space"
+		opts.base = "https://app.senvor.com"
 	}
 	var rest []string
 	for i := 0; i < len(args); i++ {
@@ -85,7 +83,7 @@ func run(args []string) error {
 		fmt.Print(usage)
 		return nil
 	case "version", "--version":
-		fmt.Println("forke-mail", version)
+		fmt.Println("senvor", version)
 		return nil
 	case "login":
 		if err := login(opts.base); err != nil {
@@ -113,7 +111,7 @@ func run(args []string) error {
 		return c.send(opts, rest)
 	case "call":
 		if len(rest) == 0 {
-			return errors.New("usage: forke-mail call <tool> [json or key=value ...]")
+			return errors.New("usage: senvor call <tool> [json or key=value ...]")
 		}
 		args, err := parseArgs(rest[1:])
 		if err != nil {
@@ -123,7 +121,7 @@ func run(args []string) error {
 	case "init":
 		return c.initProject(opts)
 	}
-	return fmt.Errorf("unknown command %q, run forke-mail help", cmd)
+	return fmt.Errorf("unknown command %q, run senvor help", cmd)
 }
 
 func show(opts options, tool string, args map[string]any) error {
@@ -225,16 +223,16 @@ type multi []string
 func (m *multi) String() string     { return strings.Join(*m, ",") }
 func (m *multi) Set(v string) error { *m = append(*m, v); return nil }
 
-var keyPattern = regexp.MustCompile(`fm_(test|live)_[0-9a-f]{64}`)
+var keyPattern = regexp.MustCompile(`sv_(test|live)_[0-9a-f]{64}`)
 
 const agentNotes = `
-## Email (Forke Mail)
+## Email (Senvor)
 
-- Send email with Forke Mail: POST https://mail.forke.space/api/transactional with header Authorization: Bearer $FORKE_MAIL_API_KEY. Full reference: https://mail.forke.space/llms.txt
-- FORKE_MAIL_API_KEY in .env is a test key (fm_test_…): emails are recorded with status "test" and never delivered. Use a live key (fm_live_…) from the Forke Mail dashboard in production.
+- Send email with Senvor: POST https://app.senvor.com/api/transactional with header Authorization: Bearer $SENVOR_API_KEY. Full reference: https://app.senvor.com/llms.txt
+- SENVOR_API_KEY in .env is a test key (sv_test_…): emails are recorded with status "test" and never delivered. Use a live key (sv_live_…) from the Senvor dashboard in production.
 - Read the key from the environment, never hard-code or commit it. Send an Idempotency-Key header for retries.
 - Keep repeated emails as templates (template + data) instead of HTML in code.
-- AI agents can also use the Forke Mail MCP server: https://mail.forke.space/mcp
+- AI agents can also use the Senvor MCP server: https://app.senvor.com/mcp
 `
 
 func (c *client) initProject(opts options) error {
@@ -242,8 +240,8 @@ func (c *client) initProject(opts options) error {
 		return err
 	}
 	env, _ := os.ReadFile(".env")
-	if strings.Contains(string(env), "FORKE_MAIL_API_KEY=") {
-		fmt.Fprintln(os.Stderr, ".env already has FORKE_MAIL_API_KEY, keeping it.")
+	if strings.Contains(string(env), "SENVOR_API_KEY=") {
+		fmt.Fprintln(os.Stderr, ".env already has SENVOR_API_KEY, keeping it.")
 	} else {
 		dir, _ := os.Getwd()
 		res, err := c.run("create_api_key", map[string]any{"name": filepath.Base(dir) + " (test)", "mode": "test"}, opts.yes)
@@ -262,12 +260,12 @@ func (c *client) initProject(opts options) error {
 		if len(env) > 0 && !strings.HasSuffix(string(env), "\n") {
 			prefix = "\n"
 		}
-		_, err = fmt.Fprintf(f, "%sFORKE_MAIL_API_KEY=%s\n", prefix, key)
+		_, err = fmt.Fprintf(f, "%sSENVOR_API_KEY=%s\n", prefix, key)
 		f.Close()
 		if err != nil {
 			return err
 		}
-		fmt.Fprintln(os.Stderr, "Added a test key to .env as FORKE_MAIL_API_KEY.")
+		fmt.Fprintln(os.Stderr, "Added a test key to .env as SENVOR_API_KEY.")
 		ignore, _ := os.ReadFile(".gitignore")
 		if !regexp.MustCompile(`(?m)^\.env\b`).Match(ignore) && (opts.yes || ask(".env is not in .gitignore. Add it so the key is never committed?")) {
 			g, err := os.OpenFile(".gitignore", os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0o644)
@@ -278,7 +276,7 @@ func (c *client) initProject(opts options) error {
 		}
 	}
 	notes, _ := os.ReadFile("AGENTS.md")
-	if !strings.Contains(string(notes), "Forke Mail") {
+	if !strings.Contains(string(notes), "Senvor") {
 		f, err := os.OpenFile("AGENTS.md", os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0o644)
 		if err != nil {
 			return err
@@ -288,8 +286,8 @@ func (c *client) initProject(opts options) error {
 		if err != nil {
 			return err
 		}
-		fmt.Fprintln(os.Stderr, "Added Forke Mail notes to AGENTS.md so your AI coding agent knows how to send email here.")
+		fmt.Fprintln(os.Stderr, "Added Senvor notes to AGENTS.md so your AI coding agent knows how to send email here.")
 	}
-	fmt.Fprintf(os.Stderr, "\nNext: verify a domain with `forke-mail call add_domain name=yourdomain.com`, and connect your AI app to %s/mcp (or run `forke-mail mcp`).\n", c.base)
+	fmt.Fprintf(os.Stderr, "\nNext: verify a domain with `senvor call add_domain name=yourdomain.com`, and connect your AI app to %s/mcp (or run `senvor mcp`).\n", c.base)
 	return nil
 }
