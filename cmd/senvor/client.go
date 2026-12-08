@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Senvor
+// Copyright (c) 2026 senvor
 // SPDX-License-Identifier: MIT
 
 package main
@@ -76,13 +76,13 @@ func (c *client) post(body []byte) ([]byte, error) {
 			continue
 		}
 		if res.StatusCode == http.StatusUnauthorized {
-			return nil, errors.New("Senvor rejected the credentials: run `senvor login` or check SENVOR_API_KEY")
+			return nil, errors.New("senvor rejected the credentials: run `senvor login` or check SENVOR_API_KEY")
 		}
 		if res.StatusCode == http.StatusAccepted {
 			return nil, nil
 		}
 		if res.StatusCode >= 300 {
-			return nil, fmt.Errorf("Senvor returned %d: %s", res.StatusCode, strings.TrimSpace(string(out)))
+			return nil, fmt.Errorf("senvor returned %d: %s", res.StatusCode, strings.TrimSpace(string(out)))
 		}
 		return out, nil
 	}

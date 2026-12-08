@@ -42,10 +42,10 @@ nfpms:
     ids: [senvor]
     package_name: senvor
     file_name_template: "senvor_{{ .Version }}_{{ .Os }}_{{ .Arch }}{{ if .Arm }}v{{ .Arm }}{{ end }}"
-    vendor: Senvor
+    vendor: senvor
     homepage: https://usesenvor.com/docs/cli
-    maintainer: Senvor <support@usesenvor.com>
-    description: Command-line tool and local MCP server for Senvor.
+    maintainer: senvor <support@usesenvor.com>
+    description: Command-line tool and local MCP server for senvor.
     license: MIT
     formats: [deb, rpm, apk]
     bindir: /usr/bin
@@ -61,7 +61,7 @@ release:
   github:
     owner: senvor-org
     name: cli
-  name_template: "Senvor CLI {{ .Version }}"
+  name_template: "senvor CLI {{ .Version }}"
   make_latest: "true"
   mode: replace
   replace_existing_artifacts: true
