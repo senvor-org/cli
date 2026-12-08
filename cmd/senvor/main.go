@@ -52,7 +52,7 @@ func main() {
 func run(args []string) error {
 	opts := options{base: os.Getenv("SENVOR_URL")}
 	if opts.base == "" {
-		opts.base = "https://app.senvor.com"
+		opts.base = "https://app.usesenvor.com"
 	}
 	var rest []string
 	for i := 0; i < len(args); i++ {
@@ -228,11 +228,11 @@ var keyPattern = regexp.MustCompile(`sv_(test|live)_[0-9a-f]{64}`)
 const agentNotes = `
 ## Email (Senvor)
 
-- Send email with Senvor: POST https://app.senvor.com/api/transactional with header Authorization: Bearer $SENVOR_API_KEY. Full reference: https://app.senvor.com/llms.txt
+- Send email with Senvor: POST https://app.usesenvor.com/api/transactional with header Authorization: Bearer $SENVOR_API_KEY. Full reference: https://app.usesenvor.com/llms.txt
 - SENVOR_API_KEY in .env is a test key (sv_test_…): emails are recorded with status "test" and never delivered. Use a live key (sv_live_…) from the Senvor dashboard in production.
 - Read the key from the environment, never hard-code or commit it. Send an Idempotency-Key header for retries.
 - Keep repeated emails as templates (template + data) instead of HTML in code.
-- AI agents can also use the Senvor MCP server: https://app.senvor.com/mcp
+- AI agents can also use the Senvor MCP server: https://app.usesenvor.com/mcp
 `
 
 func (c *client) initProject(opts options) error {

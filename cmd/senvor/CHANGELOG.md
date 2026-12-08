@@ -8,7 +8,7 @@ The CLI now ships for **macOS, Linux, Windows and FreeBSD**, as plain archives a
 
 ```sh
 # macOS and Linux: picks the right file and checks it before installing
-curl -fsSL https://app.senvor.com/install.sh | sh
+curl -fsSL https://app.usesenvor.com/install.sh | sh
 
 # Debian and Ubuntu
 sudo dpkg -i senvor_1.1.0_linux_amd64.deb
@@ -37,7 +37,7 @@ gh attestation verify senvor_1.1.0_linux_amd64.tar.gz --repo senvor-org/senvor
 ```
 
 > [!NOTE]
-> Upgrading from 1.0.x? Run the installer again. You stay signed in, and `senvor version` now shows the exact release you're on. New to the CLI? Start with `senvor login`, then `senvor init` in your project. Docs: https://senvor.com/docs/cli
+> Upgrading from 1.0.x? Run the installer again. You stay signed in, and `senvor version` now shows the exact release you're on. New to the CLI? Start with `senvor login`, then `senvor init` in your project. Docs: https://usesenvor.com/docs/cli
 
 ## What's Changed
 

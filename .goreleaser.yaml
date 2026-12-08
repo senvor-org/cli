@@ -43,8 +43,8 @@ nfpms:
     package_name: senvor
     file_name_template: "senvor_{{ .Version }}_{{ .Os }}_{{ .Arch }}{{ if .Arm }}v{{ .Arm }}{{ end }}"
     vendor: Senvor
-    homepage: https://senvor.com/docs/cli
-    maintainer: Senvor <support@senvor.com>
+    homepage: https://usesenvor.com/docs/cli
+    maintainer: Senvor <support@usesenvor.com>
     description: Command-line tool and local MCP server for Senvor.
     license: Proprietary
     formats: [deb, rpm, apk]
