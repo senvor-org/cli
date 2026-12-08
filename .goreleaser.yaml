@@ -46,7 +46,7 @@ nfpms:
     homepage: https://usesenvor.com/docs/cli
     maintainer: Senvor <support@usesenvor.com>
     description: Command-line tool and local MCP server for Senvor.
-    license: Proprietary
+    license: MIT
     formats: [deb, rpm, apk]
     bindir: /usr/bin
 
@@ -60,7 +60,7 @@ changelog:
 release:
   github:
     owner: senvor-org
-    name: senvor
+    name: cli
   name_template: "Senvor CLI {{ .Version }}"
   make_latest: "true"
   mode: replace

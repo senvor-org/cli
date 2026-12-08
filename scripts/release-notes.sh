@@ -1,10 +1,10 @@
 #!/bin/sh
-# Copyright (c) 2026 Senvor. All rights reserved.
-# Proprietary and confidential. Unauthorized copying, use or distribution is prohibited.
+# Copyright (c) 2026 Senvor
+# SPDX-License-Identifier: MIT
 set -eu
 
 tag=$1
-repo=${GITHUB_REPOSITORY:-senvor-org/senvor}
+repo=${GITHUB_REPOSITORY:-senvor-org/cli}
 version=${tag#v}
 section=$(awk -v v="## $version" '$0 == v { found = 1; next } found && /^## [0-9]/ { exit } found' cmd/senvor/CHANGELOG.md)
 [ -n "$section" ] || { echo "No changelog section for $version" >&2; exit 1; }

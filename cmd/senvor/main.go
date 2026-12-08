@@ -1,5 +1,5 @@
-// Copyright (c) 2026 Senvor. All rights reserved.
-// Proprietary and confidential. Unauthorized copying, use or distribution is prohibited.
+// Copyright (c) 2026 Senvor
+// SPDX-License-Identifier: MIT
 
 package main
 
