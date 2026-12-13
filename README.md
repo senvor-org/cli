@@ -1,6 +1,6 @@
 # senvor CLI
 
-The `senvor` command line for [senvor](https://usesenvor.com): sign in, send email, call any API tool, and run a local MCP server so AI apps on your machine can use senvor.
+The `senvor` command line for [senvor](https://www.usesenvor.com): sign in, send email, call any API tool, and run a local MCP server so AI apps on your machine can use senvor.
 
 ## Install
 
